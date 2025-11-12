@@ -1,0 +1,8 @@
+# Backend dependency specification for LingoType Keyboard
+fastapi==0.110.0
+uvicorn[standard]==0.29.0
+python-dotenv==1.0.1
+httpx==0.27.0
+websockets==12.0
+rich==13.7.0
+

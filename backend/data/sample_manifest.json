@@ -1,0 +1,7 @@
+{
+  "_comment": "Sample manifest describing available packs for testing",
+  "packs": [
+    {"language": "hi", "version": "1.0.0", "size_mb": 22.4},
+    {"language": "bn", "version": "1.0.0", "size_mb": 21.1}
+  ]
+}

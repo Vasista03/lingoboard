@@ -1,0 +1,4 @@
+{
+  "_comment": "TypeScript project config referencing base options.",
+  "extends": "./tsconfig.base.json"
+}

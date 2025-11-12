@@ -1,0 +1,7 @@
+# Git ignore rules for build outputs and env files.
+venv/
+.env
+__pycache__/
+backend/.venv/
+frontend/node_modules/
+dist/

@@ -1,0 +1,4 @@
+# Sample dictionary entries for Bengali
+nomoskar 90
+bangla 70
+

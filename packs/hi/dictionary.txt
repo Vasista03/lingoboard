@@ -1,0 +1,5 @@
+# Sample dictionary entries for Hindi
+namaste 100
+duniya 50
+bharat 75
+
