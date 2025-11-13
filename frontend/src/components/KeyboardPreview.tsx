@@ -6,9 +6,10 @@ interface KeyboardPreviewProps {
   /** Tokens currently typed by the simulated user. */
   tokens: string[];
   suggestions: string[];
+  onPick?: (suggestion: string) => void;
 }
 
-export default function KeyboardPreview({ tokens, suggestions }: KeyboardPreviewProps) {
+export default function KeyboardPreview({ tokens, suggestions, onPick }: KeyboardPreviewProps) {
   return (
     <div className="bg-white/5 rounded-3xl p-6 shadow-xl border border-white/10">
       <motion.div
@@ -26,7 +27,7 @@ export default function KeyboardPreview({ tokens, suggestions }: KeyboardPreview
           </motion.span>
         ))}
       </motion.div>
-      <SuggestionStrip tokens={tokens} suggestions={suggestions} />
+      <SuggestionStrip tokens={tokens} suggestions={suggestions} onPick={onPick} />
     </div>
   );
 }

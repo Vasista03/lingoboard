@@ -1,0 +1,25 @@
+# Romanized Marathi common words (sample; extend as needed)
+namaskar
+ghar
+prem
+kaam
+vel
+sahi
+chuk
+dhanyavad
+krupaya
+tumcha
+mitra
+shahar
+gaav
+pani
+khana
+vichar
+bolane
+likhane
+jane
+yene
+chale
+swapna
+jeevan
+kothimbir

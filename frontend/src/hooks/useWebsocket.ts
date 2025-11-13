@@ -48,9 +48,9 @@ export function useWebsocket(url: string) {
     };
   }, [connect]);
 
-  const sendText = useCallback((text: string, language?: string) => {
+  const sendText = useCallback((text: string, language?: string, targetLang?: string) => {
     try {
-      socketRef.current?.send(JSON.stringify({ text, language }));
+      socketRef.current?.send(JSON.stringify({ text, language, target_lang: targetLang }));
     } catch {
       // ignore send errors when socket is reconnecting
     }

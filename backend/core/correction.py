@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
+from .semantics import normalize_tokens
 
 try:  # SymSpell is optional during unit tests.
     from symspellpy import SymSpell, Verbosity
@@ -80,15 +81,45 @@ class CorrectionEngine:
             for suggestion in suggestions
         ]
 
-    def suggest(self, text: str, language: str | None = None, top_k: int = 3) -> List[Suggestion]:
-        """Return ranked suggestions for each token in the sequence."""
+    def suggest(self, text: str, language: str | None = None, top_k: int = 3, roman_only: bool = True) -> List[Suggestion]:
+        """Return ranked suggestions for each token in the sequence.
+
+        When roman_only=True, suggestions stay in Latin script; transliteration
+        to native scripts is skipped to support Roman-only UX.
+        """
 
         predictions: List[Suggestion] = []
         lang = language or self.lid.predict(text)
-        for token in tokenize(text):
+        tokens = tokenize(text)
+        # Apply lexical normalisation first to improve suggestions
+        tokens = normalize_tokens(lang, tokens)
+        for token in tokens:
             candidates = self._symspell_candidates(token)
             reranked = self.rank.rerank(candidates)
             for correction, confidence in reranked[:top_k]:
-                transliterated = self.transliterator.latin_to_indic(correction, lang)
-                predictions.append(Suggestion(token=token, correction=transliterated, confidence=confidence))
+                if roman_only:
+                    rendered = correction
+                else:
+                    rendered = self.transliterator.latin_to_indic(correction, lang)
+                predictions.append(Suggestion(token=token, correction=rendered, confidence=confidence))
         return predictions
+
+    def best_sentence(self, text: str, language: str | None = None, roman_only: bool = True) -> str:
+        """Return a single best-pass corrected sentence (space-joined top-1 per token)."""
+
+        lang = language or self.lid.predict(text)
+        corrected: List[str] = []
+        tokens = tokenize(text)
+        tokens = normalize_tokens(lang, tokens)
+        for token in tokens:
+            candidates = self._symspell_candidates(token)
+            reranked = self.rank.rerank(candidates)
+            if reranked:
+                best = reranked[0][0]
+                if roman_only:
+                    corrected.append(best)
+                else:
+                    corrected.append(self.transliterator.latin_to_indic(best, lang))
+            else:
+                corrected.append(token)
+        return " ".join(corrected)

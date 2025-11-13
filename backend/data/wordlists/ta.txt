@@ -1,0 +1,24 @@
+# Romanized Tamil common words (sample; extend as needed)
+vanakkam
+veedu
+anbu
+velai
+neram
+sari
+thappu
+nandri
+dayavu
+ungal
+nanbargal
+paadasalai
+ooru
+tanir
+samayal
+yosana
+pesuthal
+ezhuthal
+selvathu
+varuthal
+kanavu
+vaazhkai
+kothamalli
