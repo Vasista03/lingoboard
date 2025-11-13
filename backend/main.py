@@ -37,6 +37,9 @@ async def health_check() -> dict[str, str]:
 
 
 if __name__ == "__main__":
+    import os
     import uvicorn
 
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    # Avoid constant restarts during frontend development. Enable reload via env only.
+    reload_flag = os.getenv("UVICORN_RELOAD", "0") in {"1", "true", "True"}
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=reload_flag)
